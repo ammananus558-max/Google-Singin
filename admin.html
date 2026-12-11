@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Google-Singin</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-database-compat.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <section class="login-panel" id="adminLogin">
+      <a class="back-link" href="index.html">← Back to user login</a>
+      <div class="brand-mark">G</div>
+      <p class="eyebrow">SECURE AREA</p>
+      <h1>Admin sign in</h1>
+      <p class="muted">Sign in with your Firebase account. Only an approved admin UID can open this dashboard.</p>
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="username" required placeholder="admin@example.com">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required placeholder="Your password">
+        <button class="primary" id="loginButton" type="submit">Sign in</button>
+      </form>
+      <div class="or">OR</div>
+      <button class="google" id="googleButton" type="button">Continue with Google</button>
+      <p class="notice" id="loginMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="dashboard hidden" id="dashboard">
+      <aside class="sidebar">
+        <a class="brand" href="admin.html"><span class="brand-mark small">G</span><span>Control<span class="brand-light">Desk</span></span></a>
+        <p class="side-label">WORKSPACE</p>
+        <a class="nav-item active" href="#overview">▦ <span>Overview</span></a>
+        <a class="nav-item" href="#users">♙ <span>User management</span></a>
+        <div class="side-bottom">
+          <div class="admin-profile"><span class="avatar" id="adminAvatar">A</span><span><strong id="adminName">Administrator</strong><small id="adminEmail"></small></span></div>
+          <button class="logout" id="logoutButton" type="button">Sign out</button>
+        </div>
+      </aside>
+
+      <div class="main-content">
+        <header class="topbar">
+          <div><p class="eyebrow">WORKSPACE / OVERVIEW</p><h1>Dashboard</h1></div>
+          <span class="status"><i></i> Secure session</span>
+        </header>
+        <section class="stats" id="overview" aria-label="Analytics">
+          <article class="stat-card"><span class="stat-icon violet">♙</span><p>Total users</p><strong id="totalUsers">—</strong><small>Registered profiles</small></article>
+          <article class="stat-card"><span class="stat-icon blue">G</span><p>Google accounts</p><strong id="googleUsers">—</strong><small>Google sign-in provider</small></article>
+          <article class="stat-card"><span class="stat-icon green">✉</span><p>Email accounts</p><strong id="emailUsers">—</strong><small>Email/password provider</small></article>
+        </section>
+        <section class="users-panel" id="users">
+          <div class="section-heading"><div><p class="eyebrow">DIRECTORY</p><h2>User management</h2><p class="muted">Profiles stored in Firebase Realtime Database.</p></div><input id="searchUsers" class="search" type="search" placeholder="Search name or email…" aria-label="Search users"></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>USER</th><th>PROVIDER</th><th>LAST LOGIN</th><th>UID</th><th>ACTION</th></tr></thead><tbody id="usersTable"><tr><td colspan="5" class="empty">Loading users…</td></tr></tbody></table>
+          </div>
+          <p class="footnote">Removing a row deletes only its Realtime Database profile. It does not delete the Firebase Authentication account.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
